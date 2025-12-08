@@ -1,4 +1,4 @@
-server:
+server: 
   port: 8081
 
 system:
@@ -6,11 +6,14 @@ system:
 
 spring:
   application:
-    name: servicio-autenticacion
-  datasource:
-    url: jdbc:mysql://localhost:3307/dwb2026_1
-    password: Camiyoshi0.?
-    username: root
+    name: auth-service
+  profiles:
+    active: dev
+  config:
+    import: "optional:configserver:"
+  cloud:
+   config:
+     uri: http://localhost:8888 
   jpa:
     open-in-view: false
     show-sql: true
@@ -27,3 +30,7 @@ springdoc:
         default-model-rendering: model
     packagesToScan: com.unam.dwb.auth.controller
     pathsToMatch: /**
+    
+    
+   
+     
